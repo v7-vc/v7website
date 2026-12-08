@@ -145,6 +145,9 @@ function initFaq() {
 function initCounters() {
   const nums = document.querySelectorAll<HTMLElement>('[data-count]');
   if (!nums.length) return;
+  // HTML carries the real numbers (for crawlers, link previews and no-JS);
+  // reset to 0 only when the count-up animation will actually run.
+  if (!reduceMotion) nums.forEach((n) => { n.textContent = '0'; });
   const run = (el: HTMLElement) => {
     const target = parseFloat(el.dataset.count || '0');
     if (reduceMotion) { el.textContent = String(target); return; }

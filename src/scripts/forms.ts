@@ -77,11 +77,10 @@ async function submitForm(form: HTMLFormElement) {
 
   try {
     if (legacy) {
-      // Zapier hook: opaque response, no confirmation possible (see module note).
-      // Mirrors today's payload shape: URL-encoded unless a file is attached.
-      const body = upload ? data : new URLSearchParams(data as unknown as Record<string, string>);
-      await fetch(form.action, { method: 'POST', mode: 'no-cors', body });
-      done();
+      // No delivery provider configured (PUBLIC_WEB3FORMS_KEY unset). The old
+      // Zapier hook never delivered anything, so never pretend it worked.
+      setStatus(status, 'error', 'The form is temporarily unavailable. Please email hello@v7.vc.');
+      console.error('[forms] No form provider configured (PUBLIC_WEB3FORMS_KEY is empty).');
       return;
     }
 

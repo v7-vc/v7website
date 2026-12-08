@@ -22,7 +22,7 @@ import { FORM_ENDPOINT, FORM_KEY, FORM_PROVIDER, FORM_CONFIGURED } from '../conf
           </div>
 
           <div class="git__col-form">
-          <form class="gform" action={FORM_ENDPOINT} method="post" enctype="multipart/form-data" data-contact-form data-validate-gate data-provider={FORM_PROVIDER} data-reveal>
+          <form class="gform" action={FORM_ENDPOINT} method="post" data-contact-form data-validate-gate data-provider={FORM_PROVIDER} data-reveal>
             {FORM_CONFIGURED && <input type="hidden" name="access_key" value={FORM_KEY} />}
             <input type="checkbox" name="botcheck" class="gform__botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="gfield">
@@ -41,12 +41,10 @@ import { FORM_ENDPOINT, FORM_KEY, FORM_PROVIDER, FORM_CONFIGURED } from '../conf
             </div>
             <div class="gdivider"></div>
 
-            <label class="gupload">
-              <input type="file" name="presentation" accept=".pdf,.ppt,.pptx,.key" hidden />
-              <span class="gupload__plus" aria-hidden="true">+</span>
-              <span class="gupload__text">Upload your presentation</span>
-              <span class="gupload__file" data-file-name></span>
-            </label>
+            <div class="gfield">
+              <label class="gfield__label" for="g-deck">Link to your deck (optional)</label>
+              <input id="g-deck" name="deck_link" type="url" placeholder="https://docsend.com/..." autocomplete="url" />
+            </div>
 
             <div class="gform__actions">
               <button type="submit" class="gform__submit">

@@ -14,7 +14,7 @@ export const faqGroups: FaqGroup[] = [
       { q: 'What stage do you invest in?', a: 'We back companies with early revenue, strong MVPs, and signs of market pull - usually from seed to Series A.' },
       { q: 'How much do you typically invest?', a: 'Our initial checks range from €100k to €500k, with flexibility for follow-on rounds.' },
       { q: 'Do you lead rounds?', a: 'Yes. We can lead or co-invest, depending on the opportunity and round dynamics.' },
-      { q: 'What sectors do you focus on?', a: 'We invest in [SaaS / Web3 / Digital Health / Gaming etc.], but always with product-led growth potential.' },
+      { q: 'What sectors do you focus on?', a: 'We invest in SaaS, iGaming, Healthtech, Fintech and DeepTech, always looking for product-led growth potential.' },
       { q: 'How long does your decision process take?', a: '2–4 weeks from intro to decision, assuming data access and readiness.' },
       { q: 'Do you help portfolio companies beyond capital?', a: 'Yes — with strategic sparring, hiring, fundraising, and intros within our network.' },
     ],
