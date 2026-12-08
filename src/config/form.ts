@@ -23,13 +23,14 @@
  */
 const KEY = (import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '').trim();
 
-const LEGACY_ENDPOINT = 'https://hooks.zapier.com/hooks/catch/24172971/u6x858o/';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export const FORM_CONFIGURED = KEY.length > 0 && !KEY.startsWith('REPLACE');
 
 export const FORM_PROVIDER: 'web3forms' | 'legacy' = FORM_CONFIGURED ? 'web3forms' : 'legacy';
 
-export const FORM_ENDPOINT = FORM_CONFIGURED ? WEB3FORMS_ENDPOINT : LEGACY_ENDPOINT;
+// The old Zapier hook delivered nothing and is gone; without a key the form
+// shows an error instead of pretending to send.
+export const FORM_ENDPOINT = WEB3FORMS_ENDPOINT;
 
 export const FORM_KEY = KEY;
