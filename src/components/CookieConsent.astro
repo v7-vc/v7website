@@ -1,0 +1,90 @@
+---
+// Google Analytics 4, loaded ONLY after the visitor accepts (GDPR / ePrivacy:
+// the fund is in the EU). Vercel Web Analytics is cookieless and runs without
+// consent. Nothing here renders until PUBLIC_GA_ID is set (.env.production).
+const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+---
+{gaId && (
+  <div class="cc" data-cc hidden role="dialog" aria-live="polite" aria-label="Cookie preferences">
+    <p class="cc__text">
+      We use analytics cookies to understand how the site is used. They are off until you allow them.
+    </p>
+    <div class="cc__actions">
+      <button type="button" class="cc__btn cc__btn--ghost" data-cc-decline>Decline</button>
+      <button type="button" class="cc__btn" data-cc-accept>Allow</button>
+    </div>
+  </div>
+  <script is:inline define:vars={{ gaId }}>
+    (() => {
+      const KEY = 'v7-consent';
+      const box = document.querySelector('[data-cc]');
+      let loaded = false;
+      const loadGa = () => {
+        if (loaded) return;
+        loaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId, { anonymize_ip: true });
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+        document.head.appendChild(s);
+      };
+      let choice = null;
+      try { choice = localStorage.getItem(KEY); } catch {}
+      if (choice === 'granted') loadGa();
+      else if (choice !== 'denied' && box) box.hidden = false;
+      const decide = (value) => {
+        try { localStorage.setItem(KEY, value); } catch {}
+        if (box) box.hidden = true;
+        if (value === 'granted') loadGa();
+      };
+      box?.querySelector('[data-cc-accept]')?.addEventListener('click', () => decide('granted'));
+      box?.querySelector('[data-cc-decline]')?.addEventListener('click', () => decide('denied'));
+      // Any element with data-cookie-settings reopens the choice.
+      document.addEventListener('click', (e) => {
+        const t = e.target.closest && e.target.closest('[data-cookie-settings]');
+        if (!t || !box) return;
+        e.preventDefault();
+        box.hidden = false;
+      });
+    })();
+  </script>
+)}
+
+<style>
+  .cc {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 1000;
+    max-width: 360px;
+    padding: 16px 18px;
+    background: #ffffff;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .cc[hidden] { display: none; }
+  .cc__text { margin: 0 0 12px; }
+  .cc__actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .cc__btn {
+    font: inherit;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .cc__btn--ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+  @media (max-width: 480px) {
+    .cc { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+  }
+</style>

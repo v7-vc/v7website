@@ -1,6 +1,7 @@
 ---
 // built-in year, so it can't go stale the way a hardcoded one does
 const year = new Date().getFullYear();
+const gaId = import.meta.env.PUBLIC_GA_ID;
 ---
 <footer class="footer">
   <div class="footer__main">
@@ -11,6 +12,7 @@ const year = new Date().getFullYear();
   <div class="footer__bar">
     <div class="container">
       <span>&copy; {year} v7.vc. All rights reserved.</span>
+      {gaId && <a class="footer__cookies" href="#" data-cookie-settings>Cookie settings</a>}
     </div>
   </div>
 </footer>
@@ -48,6 +50,17 @@ const year = new Date().getFullYear();
   @media (min-width: 810px) {
     .footer__main { padding-block: 200px 100px; }
   }
+  .footer__bar .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer__cookies {
+    font-family: var(--font-display-curved);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+    color: inherit;
+    opacity: 0.6;
+    text-decoration: none;
+  }
+  .footer__cookies:hover { opacity: 1; }
   .footer__bar span {
     font-family: var(--font-display-curved);
     font-size: 0.875rem;
@@ -63,6 +76,17 @@ const year = new Date().getFullYear();
       max-width: 350px;
       padding-inline: 16px;
     }
-    .footer__bar span { font-size: 1rem; }
+    .footer__bar .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer__cookies {
+    font-family: var(--font-display-curved);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+    color: inherit;
+    opacity: 0.6;
+    text-decoration: none;
+  }
+  .footer__cookies:hover { opacity: 1; }
+  .footer__bar span { font-size: 1rem; }
   }
 </style>

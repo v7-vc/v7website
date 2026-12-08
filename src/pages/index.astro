@@ -10,8 +10,17 @@ import Team from '../components/Team.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { faqGroups } from '../data/faq';
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqGroups.flatMap((g) =>
+    g.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+  ),
+};
 ---
-<Base>
+<Base jsonLd={[faqPage]}>
   <Header />
   <main>
     <Hero />

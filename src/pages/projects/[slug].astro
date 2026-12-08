@@ -13,7 +13,7 @@ const { project } = Astro.props;
 // Original shows the first 5 projects in the catalog order, with the current one removed.
 const next = projects.filter((p) => p.slug !== project.slug).slice(0, 5);
 ---
-<Base title={`V7 – ${project.name}`} description={project.tagline}>
+<Base title={`${project.name} – V7 portfolio`} description={project.tagline}>
   <Header />
   <main>
     <section class="pj">
