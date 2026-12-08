@@ -46,6 +46,14 @@ import { FORM_ENDPOINT, FORM_KEY, FORM_PROVIDER, FORM_CONFIGURED } from '../conf
               <label class="gfield__label" for="g-deck">Link to your deck (optional)</label>
               <input id="g-deck" name="deck_link" type="url" placeholder="https://docsend.com/..." autocomplete="url" />
             </div>
+            <div class="gdivider"></div>
+
+            <label class="gupload">
+              <input type="file" name="presentation" accept="application/pdf,.pdf" hidden />
+              <span class="gupload__plus" aria-hidden="true">+</span>
+              <span class="gupload__text">Or upload your deck (PDF, up to 10 MB)</span>
+              <span class="gupload__file" data-file-name></span>
+            </label>
 
             <div class="gform__actions">
               <button type="submit" class="gform__submit">

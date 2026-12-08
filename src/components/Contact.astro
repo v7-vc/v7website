@@ -35,6 +35,11 @@ const video = '/assets/media/dOgk0Vxkcux0KWiIAWgeNGdfs.mp4';
               <label for="deck">Deck link</label>
               <input id="deck" name="deck_link" type="url" placeholder="https://docsend.com/..." autocomplete="url" />
             </div>
+            <div class="field">
+              <label for="deck-file">Or upload a PDF (up to 10 MB)</label>
+              <input id="deck-file" name="presentation" type="file" accept="application/pdf,.pdf" />
+              <span class="field__file" data-file-name hidden></span>
+            </div>
           </div>
           <button type="submit" class="cform__submit">
             <span class="btnswap">

@@ -17,9 +17,26 @@
  * Without JS both paths still POST natively to the same endpoint.
  */
 
+async function looksLikePdf(file: File) {
+  const head = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+  return String.fromCharCode(...head) === '%PDF-';
+}
+
+async function uploadDeck(file: File): Promise<string> {
+  // loaded only when someone actually attaches a deck
+  const { upload } = await import('@vercel/blob/client');
+  const safe = file.name.replace(/\.pdf$/i, '').replace(/[^\w.-]+/g, '-').slice(0, 80) || 'deck';
+  const blob = await upload(`decks/${safe}.pdf`, file, {
+    access: 'public',
+    contentType: 'application/pdf',
+    handleUploadUrl: '/api/deck-upload',
+  });
+  return blob.url;
+}
+
 type StatusKind = 'pending' | 'ok' | 'error';
 
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const SENT_MESSAGE = 'Thanks — we’ll be in touch soon.';
 
 function setStatus(el: HTMLElement | null, kind: StatusKind, text: string) {
@@ -50,11 +67,19 @@ async function submitForm(form: HTMLFormElement) {
   data.delete('botcheck');
 
   const upload = fileInput?.files?.[0];
-  if (upload && upload.size > MAX_UPLOAD_BYTES) {
-    setStatus(status, 'error', 'That file is over 5 MB — please email it to hello@v7.vc.');
-    return;
+  // The file itself never goes to the form provider: it is uploaded to our own
+  // storage first and only its link travels in the enquiry.
+  data.delete('presentation');
+  if (upload) {
+    if (upload.size > MAX_UPLOAD_BYTES) {
+      setStatus(status, 'error', 'That file is over 10 MB — please send a link instead.');
+      return;
+    }
+    if (!(await looksLikePdf(upload))) {
+      setStatus(status, 'error', 'Only PDF files are accepted — please send a link for other formats.');
+      return;
+    }
   }
-  if (!upload) data.delete('presentation');
 
   if (!legacy) {
     // give the notification a useful subject line
@@ -76,6 +101,18 @@ async function submitForm(form: HTMLFormElement) {
   };
 
   try {
+    if (upload && !legacy) {
+      if (label) label.textContent = 'Uploading…';
+      try {
+        data.set('deck_file', await uploadDeck(upload));
+      } catch (err) {
+        // never lose the enquiry because of the attachment
+        data.set('deck_file', `upload failed (${upload.name})`);
+        console.error('[forms] Deck upload failed:', err);
+      }
+      if (label) label.textContent = 'Sending…';
+    }
+
     if (legacy) {
       // No delivery provider configured (PUBLIC_WEB3FORMS_KEY unset). The old
       // Zapier hook never delivered anything, so never pretend it worked.
