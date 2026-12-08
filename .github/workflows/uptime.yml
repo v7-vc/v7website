@@ -1,0 +1,64 @@
+name: Uptime check
+
+# Every 30 minutes, check that v7.vc is up and the contact form is wired.
+# If anything fails, open (or update) an issue that mentions the owner, so
+# GitHub emails him. The issue is closed automatically once checks pass again.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check site, contact form and deck upload
+        id: check
+        run: |
+          set -u
+          fail=""
+          code=$(curl -s -o home.html -w '%{http_code}' --max-time 30 https://v7.vc/)
+          [ "$code" = "200" ] || fail="$fail\n- https://v7.vc/ returned HTTP $code"
+          code=$(curl -s -o contact.html -w '%{http_code}' --max-time 30 https://v7.vc/contact)
+          [ "$code" = "200" ] || fail="$fail\n- https://v7.vc/contact returned HTTP $code"
+          grep -q 'api.web3forms.com/submit' contact.html || fail="$fail\n- /contact form no longer posts to Web3Forms"
+          grep -q 'name="access_key"' contact.html || fail="$fail\n- /contact form has no Web3Forms access key"
+          grep -q 'name="access_key"' home.html || fail="$fail\n- home page form has no Web3Forms access key"
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST -H 'content-type: application/json' -d '{}' https://v7.vc/api/deck-upload)
+          case "$code" in 4??) ;; *) fail="$fail\n- deck upload endpoint returned HTTP $code (expected 400)";; esac
+          if [ -n "$fail" ]; then
+            printf 'failures<<EOF\n%b\nEOF\n' "$fail" >> "$GITHUB_OUTPUT"
+            printf '%b\n' "$fail"
+            exit 1
+          fi
+          echo "All checks passed"
+
+      - name: Open or update alert issue
+        if: failure()
+        uses: actions/github-script@v7
+        env:
+          FAILURES: ${{ steps.check.outputs.failures }}
+        with:
+          script: |
+            const title = 'ALERT: v7.vc check failing';
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'uptime' });
+            const body = `@SergioV7 the automatic check of v7.vc failed at ${new Date().toISOString()}:\n${process.env.FAILURES || '(see run log)'}\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            if (open.length) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body });
+            } else {
+              await github.rest.issues.create({ ...context.repo, title, body, labels: ['uptime'] });
+            }
+
+      - name: Close alert issue when healthy again
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'uptime' });
+            for (const i of open) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: i.number, body: 'v7.vc checks pass again. Closing.' });
+              await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: 'closed' });
+            }
