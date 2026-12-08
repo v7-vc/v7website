@@ -24,6 +24,7 @@ import { FORM_ENDPOINT, FORM_KEY, FORM_PROVIDER, FORM_CONFIGURED } from '../conf
           <div class="git__col-form">
           <form class="gform" action={FORM_ENDPOINT} method="post" data-contact-form data-validate-gate data-provider={FORM_PROVIDER} data-reveal>
             {FORM_CONFIGURED && <input type="hidden" name="access_key" value={FORM_KEY} />}
+            <input type="hidden" name="form" value="Contact page" />
             <input type="checkbox" name="botcheck" class="gform__botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="gfield">
               <label class="gfield__label" for="g-name">Your name *</label>

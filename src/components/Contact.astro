@@ -14,6 +14,7 @@ const video = '/assets/media/dOgk0Vxkcux0KWiIAWgeNGdfs.mp4';
       <div class="contact__grid">
         <form class="cform" action={FORM_ENDPOINT} method="post" data-contact-form data-provider={FORM_PROVIDER}>
           {FORM_CONFIGURED && <input type="hidden" name="access_key" value={FORM_KEY} />}
+          <input type="hidden" name="form" value="Home page" />
           <input type="checkbox" name="botcheck" class="cform__botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <img class="cform__logo" src="/assets/images/logo-v7.png" alt="V7" width="87" height="24" />
           <div class="cform__fields">
@@ -29,6 +30,10 @@ const video = '/assets/media/dOgk0Vxkcux0KWiIAWgeNGdfs.mp4';
               {/* original uses a THIRD single-line input here, not a textarea */}
               <label for="message">Message</label>
               <input id="message" name="message" type="text" placeholder="Your message" />
+            </div>
+            <div class="field">
+              <label for="deck">Deck link</label>
+              <input id="deck" name="deck_link" type="url" placeholder="https://docsend.com/..." autocomplete="url" />
             </div>
           </div>
           <button type="submit" class="cform__submit">
