@@ -25,12 +25,25 @@ const ogImage = new URL('/og-image.png', site).href;
 const vercelEnv = process.env.VERCEL_ENV;
 const indexable = !vercelEnv || vercelEnv === 'production';
 
+// Founder and profiles: lets search engines and AI assistants tell this V7
+// apart from other companies called V7 (e.g. V7 Capital in Munich).
+const founder = {
+  '@type': 'Person',
+  '@id': new URL('/#sergii-potapov', site).href,
+  name: 'Sergii Potapov',
+  jobTitle: 'Founder & Investor',
+  url: site.href,
+  sameAs: ['https://www.linkedin.com/in/sergii-potapov-53520528/'],
+};
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': new URL('/#organization', site).href,
   name: 'V7',
   alternateName: 'V7 Ventures',
   url: site.href,
+  founder,
+  sameAs: ['https://www.caplight.com/investor/v7-vc', 'https://village.ai/company/v7vc'],
   logo: new URL('/assets/images/logo-v7.png', site).href,
   email: 'hello@v7.vc',
   description:
@@ -41,6 +54,7 @@ const website = {
   '@type': 'WebSite',
   name: 'V7',
   url: site.href,
+  publisher: { '@id': new URL('/#organization', site).href },
 };
 const schemas = [organization, website, ...jsonLd];
 ---

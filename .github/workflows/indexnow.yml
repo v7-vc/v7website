@@ -1,0 +1,31 @@
+name: IndexNow ping
+
+# After each publish to main, tell Bing (and other IndexNow engines) which
+# pages exist, so new or changed pages are recrawled within days.
+# The key file public/539941d62a41ba525894108470190e58.txt proves we own v7.vc.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Vercel to finish the deploy
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://v7.vc/539941d62a41ba525894108470190e58.txt)
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "key file not live"; exit 1
+      - name: Submit sitemap URLs
+        run: |
+          sleep 60
+          urls=$(curl -s https://v7.vc/sitemap-0.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g')
+          [ -n "$urls" ] || { echo "no URLs in sitemap"; exit 1; }
+          json=$(printf '%s\n' $urls | python3 -c 'import sys,json;print(json.dumps({"host":"v7.vc","key":"539941d62a41ba525894108470190e58","keyLocation":"https://v7.vc/539941d62a41ba525894108470190e58.txt","urlList":[l.strip() for l in sys.stdin if l.strip()]}))')
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$json")
+          echo "IndexNow HTTP $code"; cat resp.txt
+          case "$code" in 200|202) ;; *) exit 1;; esac
