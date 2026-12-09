@@ -34,7 +34,7 @@ end-to-end locally, form ships in the safe legacy mode.
 
 ## 3. Git auto-deploy (needs one click by the repo owner)
 
-- [ ] Elena: github.com/v7-vc/v7website → Settings →
+- [x] Repo owner: github.com/v7-vc/v7website → Settings →
   Integrations → GitHub Apps → install/Configure **Vercel** → grant access to
   `v7website`. (Blocked for us: the repo is private and our account has
   `push` but not `admin`.)
