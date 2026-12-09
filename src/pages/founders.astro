@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+// Every fact here is already on the site (home page + FAQ). Change it there too.
+const sectors = ['SaaS', 'iGaming', 'Healthtech', 'Fintech', 'DeepTech'];
+
+const fit = [
+  'Teams with early revenue, a strong MVP and signs of market pull.',
+  'Seed to Series A.',
+  'Product-led growth potential in one of our sectors.',
+  'Founders who want to build the company and lead it as CEO.',
+];
+const notFit = [
+  'Idea-stage projects without a working product yet.',
+  'Rounds later than Series A.',
+];
+
+const steps = [
+  { t: 'Send your deck', d: 'Use the form below: a link to your deck or a PDF up to 10 MB, plus a few lines on what you build, your traction and the round you are raising.' },
+  { t: 'First review', d: 'We read every submission. If it fits, we reply with questions or set up a call.' },
+  { t: 'Deeper look', d: 'Calls with the team and access to the data we need to understand the business.' },
+  { t: 'Decision', d: 'Usually 2–4 weeks from intro to decision, assuming data access and readiness.' },
+];
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { q: 'What stage do you invest in?', a: 'Seed to Series A: companies with early revenue, a strong MVP and signs of market pull.' },
+    { q: 'How much do you typically invest?', a: 'Initial checks range from €100k to €500k, with flexibility for follow-on rounds. We can lead or co-invest.' },
+    { q: 'What sectors do you focus on?', a: 'SaaS, iGaming, Healthtech, Fintech and DeepTech.' },
+    { q: 'How long does your decision process take?', a: '2–4 weeks from intro to decision, assuming data access and readiness.' },
+  ].map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Base
+  title="For founders – How V7 invests"
+  description="Who V7 backs, check size (€100k–500k), sectors, and how our 2–4 week investment process works. Send us your deck."
+  jsonLd={[faqPage]}
+>
+  <Header />
+  <main>
+    <section class="fnd">
+      <div class="container">
+        <h1 class="fnd__title" data-reveal>For founders.</h1>
+        <p class="fnd__lead" data-reveal style="--reveal-delay:120ms">
+          <span class="fnd__ink">Everything you need to decide whether to send us your deck,</span>
+          <span class="fnd__muted"> on one page.</span>
+        </p>
+
+        <div class="fnd__grid">
+          <div class="fnd__block" data-reveal>
+            <span class="fnd__tag"><span aria-hidden="true">&#8627;</span>Who we back</span>
+            <ul class="fnd__list">{fit.map((x) => <li>{x}</li>)}</ul>
+            <ul class="fnd__chips">{sectors.map((c) => <li class="fnd__chip">{c}</li>)}</ul>
+          </div>
+
+          <div class="fnd__block" data-reveal style="--reveal-delay:80ms">
+            <span class="fnd__tag"><span aria-hidden="true">&#8627;</span>Probably not a fit</span>
+            <ul class="fnd__list fnd__list--muted">{notFit.map((x) => <li>{x}</li>)}</ul>
+          </div>
+
+          <div class="fnd__block" data-reveal>
+            <span class="fnd__tag"><span aria-hidden="true">&#8627;</span>Check size</span>
+            <p class="fnd__big">€100k–500k</p>
+            <p class="fnd__text">Initial check, with flexibility for follow-on rounds. We can lead or co-invest, depending on the round.</p>
+          </div>
+
+          <div class="fnd__block" data-reveal style="--reveal-delay:80ms">
+            <span class="fnd__tag"><span aria-hidden="true">&#8627;</span>Beyond capital</span>
+            <p class="fnd__text">Weekly co-creation sessions, strategic sparring, help with hiring and fundraising, and intros within our network.</p>
+          </div>
+        </div>
+
+        <div class="fnd__process">
+          <h2 class="fnd__h2" data-reveal>How it works<span class="fnd__muted"> · 2–4 weeks</span></h2>
+          <ol class="fnd__steps">
+            {steps.map((s, i) => (
+              <li class="fnd__step" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+                <span class="fnd__num">0{i + 1}</span>
+                <strong>{s.t}</strong>
+                <p>{s.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+    <Contact source="Founders page" />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .fnd { background: var(--surface); padding-block: 72px var(--section-gap); }
+  @media (max-width: 809px) { .fnd { padding-top: 52px; } }
+  .fnd__title {
+    font-family: var(--font-display-curved);
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+  .fnd__lead {
+    margin-top: 32px;
+    max-width: 760px;
+    font-family: var(--font-display-curved);
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .fnd__ink { color: var(--ink); }
+  .fnd__muted { color: rgba(10, 10, 10, 0.6); }
+
+  .fnd__grid {
+    margin-top: clamp(48px, 7vw, 96px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 809px) { .fnd__grid { grid-template-columns: 1fr; } }
+  .fnd__block {
+    background: var(--bg);
+    border-radius: 18px;
+    padding: clamp(24px, 3vw, 40px);
+  }
+  .fnd__tag {
+    display: inline-flex; gap: 8px;
+    font-family: var(--font-display-curved);
+    font-size: 1rem; letter-spacing: -0.03em;
+    color: rgba(10, 10, 10, 0.6);
+    margin-bottom: 20px;
+  }
+  .fnd__list { display: grid; gap: 10px; font-size: 1.05rem; line-height: 1.4; color: var(--ink); }
+  .fnd__list li { padding-left: 18px; position: relative; }
+  .fnd__list li::before { content: '+'; position: absolute; left: 0; color: var(--accent); }
+  .fnd__list--muted li::before { content: '–'; color: var(--muted); }
+  .fnd__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .fnd__chip {
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--surface); font-size: 0.95rem;
+  }
+  .fnd__big {
+    font-family: var(--font-display-curved);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1; letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+  .fnd__text { margin-top: 12px; font-size: 1.05rem; line-height: 1.45; color: var(--ink); max-width: 520px; }
+  .fnd__block .fnd__tag + .fnd__text { margin-top: 0; }
+
+  .fnd__process { margin-top: clamp(64px, 9vw, 128px); }
+  .fnd__h2 {
+    font-family: var(--font-display-curved);
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 1.05; letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+  .fnd__steps {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    list-style: none;
+  }
+  @media (max-width: 1199px) { .fnd__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .fnd__steps { grid-template-columns: 1fr; } }
+  .fnd__step {
+    background: var(--bg); border-radius: 18px;
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .fnd__num { font-family: var(--font-display-curved); color: var(--accent); font-size: 1rem; }
+  .fnd__step strong { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+  .fnd__step p { font-size: 0.98rem; line-height: 1.45; color: rgba(10, 10, 10, 0.75); }
+</style>
