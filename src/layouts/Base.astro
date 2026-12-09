@@ -35,6 +35,12 @@ const founder = {
   url: site.href,
   sameAs: ['https://www.linkedin.com/in/sergii-potapov-53520528/'],
 };
+const cofounder = {
+  '@type': 'Person',
+  '@id': new URL('/#oleksii-panasiuk', site).href,
+  name: 'Oleksii Panasiuk',
+  sameAs: ['https://www.linkedin.com/in/oleksii-panasiuk-57a75a12/'],
+};
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -42,7 +48,7 @@ const organization = {
   name: 'V7',
   alternateName: 'V7 Ventures',
   url: site.href,
-  founder,
+  founder: [founder, cofounder],
   sameAs: ['https://www.caplight.com/investor/v7-vc', 'https://village.ai/company/v7vc'],
   logo: new URL('/assets/images/logo-v7.png', site).href,
   email: 'hello@v7.vc',
