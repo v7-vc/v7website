@@ -48,6 +48,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
         if (!t || !box) return;
         e.preventDefault();
         box.hidden = false;
+        box.querySelector('[data-cc-accept]')?.focus();
       });
     })();
   </script>

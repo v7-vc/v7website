@@ -12,7 +12,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
   <div class="footer__bar">
     <div class="container">
       <span>&copy; {year} v7.vc. All rights reserved.</span>
-      {gaId && <a class="footer__cookies" href="#" data-cookie-settings>Cookie settings</a>}
+      {gaId && <button type="button" class="footer__cookies" data-cookie-settings>Cookie settings</button>}
     </div>
   </div>
 </footer>
@@ -59,6 +59,10 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
     color: inherit;
     opacity: 0.6;
     text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
   }
   .footer__cookies:hover { opacity: 1; }
   .footer__bar span {
@@ -85,6 +89,10 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
     color: inherit;
     opacity: 0.6;
     text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
   }
   .footer__cookies:hover { opacity: 1; }
   .footer__bar span { font-size: 1rem; }

@@ -14,7 +14,7 @@
     {
       "name": "Elephants",
       "category": "Payments",
-      "slug": "elephants-inc.",
+      "slug": "elephants",
       "url": "https://elephants.inc/",
       "card": "/assets/images/Group 20.png",
       "logo": "/assets/images/9BEUP5ihA3xH6ngdEahC0FUyYa8.png",
@@ -47,7 +47,7 @@
     {
       "name": "E Gamers World",
       "category": "Esports",
-      "slug": "brand-protection",
+      "slug": "e-gamers-world",
       "url": "https://egamersworld.com/news",
       "card": "/assets/images/Group 29.png",
       "logo": "/assets/images/EgGbmsasUdcBkZKXlLky6U0qoro.png",
@@ -80,7 +80,7 @@
     {
       "name": "Berry Street",
       "category": "Virtual Nutrition Care",
-      "slug": "mental-health",
+      "slug": "berry-street",
       "url": "https://www.berrystreet.co/",
       "card": "/assets/images/Group 33.png",
       "logo": "/assets/images/berry-street-logo.png",
@@ -89,9 +89,9 @@
       "about": "Berry Street is building the infrastructure for accessible, insurance-covered nutrition care. Its platform matches patients with registered dietitians for personalized, one-on-one virtual therapy across areas including metabolic health, digestive conditions, eating disorders, women’s health, and general wellness. For providers, Berry Street manages insurance credentialing, eligibility verification, billing, claims, referrals, scheduling, and administrative workflows, allowing independent dietitians to focus on patient care and scale their practices. With more than 1,250 insurance plans accepted and a network serving over 200,000 patients, Berry Street aims to make evidence-based nutrition therapy more accessible and affordable across the United States."
     },
     {
-      "name": "V7 labs",
+      "name": "V7 Labs",
       "category": "AI Workflow Automation",
-      "slug": "ai-workflow-automation",
+      "slug": "v7-labs",
       "url": "https://www.v7labs.com/",
       "card": "/assets/images/Group 35.png",
       "logo": "/assets/images/LsdsdBKd8yPruAwWSLBReC1U.avif",

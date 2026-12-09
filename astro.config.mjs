@@ -16,5 +16,13 @@ export default defineConfig({
   // animation finishes the next page is already in cache and swaps instantly
   // instead of starting its download only after the animation.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  // Old project URLs (left over from the Framer template) keep working: they
+  // redirect permanently to the slug that matches the company name.
+  redirects: {
+    '/projects/brand-protection': '/projects/e-gamers-world',
+    '/projects/mental-health': '/projects/berry-street',
+    '/projects/ai-workflow-automation': '/projects/v7-labs',
+    '/projects/elephants-inc.': '/projects/elephants',
+  },
   server: { host: true, port: 4321 },
 });
