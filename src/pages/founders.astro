@@ -61,7 +61,6 @@ const faqPage = {
           <div class="fnd__block" data-reveal style="--reveal-delay:80ms">
             <span class="fnd__tag"><span aria-hidden="true">&#8627;</span>Probably not a fit</span>
             <ul class="fnd__list fnd__list--muted">{notFit.map((x) => <li>{x}</li>)}</ul>
-            <p class="fnd__rule">We do not invest in Russian companies or in companies linked to Russian capital or Russian founders.</p>
           </div>
 
           <div class="fnd__block" data-reveal>
@@ -139,7 +138,6 @@ const faqPage = {
   .fnd__list li { padding-left: 18px; position: relative; }
   .fnd__list li::before { content: '+'; position: absolute; left: 0; color: var(--accent); }
   .fnd__list--muted li::before { content: '–'; color: var(--muted); }
-  .fnd__rule { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 1.05rem; line-height: 1.4; font-weight: 600; color: var(--ink); }
   .fnd__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .fnd__chip {
     padding: 8px 16px; border-radius: 999px;

@@ -16,6 +16,7 @@ export const faqGroups: FaqGroup[] = [
       { q: 'Do you lead rounds?', a: 'Yes. We can lead or co-invest, depending on the opportunity and round dynamics.' },
       { q: 'What sectors do you focus on?', a: 'We invest in SaaS, iGaming, Healthtech, Fintech and DeepTech, always looking for product-led growth potential.' },
       { q: 'How long does your decision process take?', a: '2–4 weeks from intro to decision, assuming data access and readiness.' },
+      { q: 'Are there companies you do not invest in?', a: 'We do not invest in Russian companies or in companies linked to Russian capital or Russian founders.' },
       { q: 'Do you help portfolio companies beyond capital?', a: 'Yes — with strategic sparring, hiring, fundraising, and intros within our network.' },
     ],
   },
